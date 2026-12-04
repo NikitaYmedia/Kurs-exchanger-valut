@@ -5,7 +5,9 @@ A currency converter landing page built with **React + TypeScript + Vite + Tailw
 ## Features
 
 - Currency converter (13 currencies) with swap button and a "Rates" tab
-- Popular rates table and a trend chart with 1D / 1W / 1M / 1Y periods
+- "Compare converters": rate of every platform for the chosen pair, click opens its converter
+- Real rate history chart (1W / 1M / 6M / 1Y, ECB daily rates via Frankfurter)
+- Popular rates table and a live rates ticker
 - Light and dark theme (saved in the browser)
 - Responsive layout with a mobile menu
 - FAQ section
@@ -30,7 +32,8 @@ The converter can show every source next to our average ("How we got it").
 - If every source is down, the site shows fallback rates from `src/data/rates.ts`.
 - Day change (%) is ECB today vs ECB yesterday, so both days are compared the same way.
 
-Code: `src/api/sources.ts` (sources), `src/api/aggregate.ts` (averaging),
+Code: `src/api/sources.ts` (sources), `src/api/aggregate.ts` (averaging), `src/api/history.ts` (chart history),
+`src/data/platforms.ts` (platform cards and links),
 `src/components/RatesProvider.tsx` (loading, cache, refresh).
 
 ## Getting started
@@ -63,7 +66,10 @@ src/
     index.css        # Tailwind import, theme variables, shared styles
     icons.css        # icons drawn as CSS masks
     flags.css        # round flag icons
-    chart-lines.css  # chart lines for each period
+    trends.css       # chart: drawn in CSS from coordinates passed as custom properties
+    platforms.css    # platform cards
 ```
 
 All visual styling lives in CSS files. Components contain no inline styles and no Tailwind utility classes.
+The only exception is the chart: `RateChart.tsx` passes the data coordinates to CSS custom properties
+(`--area`, `--line`, `--point-x`, `--point-y`), and `trends.css` draws everything from them.

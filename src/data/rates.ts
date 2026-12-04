@@ -81,15 +81,3 @@ export const tickerPairs: Pair[] = [
   { base: 'EUR', quote: 'PLN', demoChange: -0.03 },
   { base: 'USD', quote: 'UAH', demoChange: 0.05 },
 ]
-
-export type ChartRange = '1D' | '1W' | '1M' | '1Y'
-
-export const chartRanges: ChartRange[] = ['1D', '1W', '1M', '1Y']
-
-// Text for the tooltip on the chart (the line itself is drawn in CSS).
-export const chartTooltips: Record<ChartRange, { label: string; value: string }> = {
-  '1D': { label: '14:30', value: '0.9247' },
-  '1W': { label: 'Dec 2', value: '0.9239' },
-  '1M': { label: 'Nov 27', value: '0.9247' },
-  '1Y': { label: 'Oct 2026', value: '0.9218' },
-}

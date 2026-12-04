@@ -1,7 +1,5 @@
-@import './chart-lines.css';
-
 .trends {
-  padding: 0 0 48px;
+  padding: 8px 0 48px;
   scroll-margin-top: 24px;
 }
 
@@ -69,30 +67,138 @@
   color: var(--accent);
 }
 
-/* The chart itself: grid + line, both drawn as backgrounds */
+.trends__chart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.trends__current {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.trends__pair {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.trends__last {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trends__change {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trends__change--up {
+  color: var(--green-500);
+}
+
+[data-theme='dark'] .trends__change--up {
+  color: var(--accent);
+}
+
+.trends__change--down {
+  color: var(--red-500);
+}
+
+.trends__source {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------- Chart ----------
+   RateChart.tsx only passes coordinates as custom properties:
+   --area, --line (polygons in %) and --point-x / --point-y.
+   Everything you see is drawn here. */
 
 .chart {
   position: relative;
   flex: 1;
-  min-height: 170px;
+  min-height: 190px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background:
-    var(--chart-line) center / 100% 100% no-repeat,
     repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px 16.66%),
     repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px 25%);
-  animation: chart-in 0.5s ease;
+  touch-action: pan-y;
+  cursor: crosshair;
 }
 
-@keyframes chart-in {
+.chart__area,
+.chart__line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: chart-draw 1.2s var(--ease-out) both;
+}
+
+.chart__area {
+  background: linear-gradient(to bottom, rgba(31, 143, 90, 0.35), rgba(31, 143, 90, 0));
+  clip-path: var(--area);
+}
+
+.chart__line {
+  background: linear-gradient(to right, #2fae73, var(--green-600));
+  clip-path: var(--line);
+}
+
+[data-theme='dark'] .chart__area {
+  background: linear-gradient(to bottom, rgba(79, 208, 143, 0.3), rgba(79, 208, 143, 0));
+}
+
+[data-theme='dark'] .chart__line {
+  background: linear-gradient(to right, #4fd08f, #7fe3b0);
+}
+
+/* Line "draws" from left to right: a mask slides open */
+.chart__area,
+.chart__line {
+  -webkit-mask-image: linear-gradient(to right, #000 50%, transparent 50%);
+  mask-image: linear-gradient(to right, #000 50%, transparent 50%);
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+}
+
+@keyframes chart-draw {
   from {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
   }
   to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
+}
+
+/* Vertical guide, point and tooltip follow the active day */
+
+.chart__guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--point-x);
+  border-left: 1px dashed var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.chart:hover .chart__guide {
+  opacity: 0.5;
 }
 
 .chart__point {
@@ -106,11 +212,22 @@
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
   transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: point-in 0.4s var(--ease-spring) 0.9s both;
+}
+
+.chart__point::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: point-pulse 2s ease-out 1.3s infinite;
 }
 
 .chart__tooltip {
   position: absolute;
-  left: var(--point-x);
+  left: clamp(60px, var(--point-x), calc(100% - 60px));
   top: var(--point-y);
   padding: 5px 10px;
   border-radius: 8px;
@@ -120,6 +237,107 @@
   font-weight: 500;
   white-space: nowrap;
   transform: translate(-50%, calc(-100% - 14px));
+  pointer-events: none;
+  animation: tooltip-in 0.4s var(--ease-out) 1.1s both;
+}
+
+.chart__label {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.chart__label--max {
+  top: 4px;
+  left: 6px;
+}
+
+.chart__label--min {
+  bottom: 22px;
+  left: 6px;
+}
+
+.chart__label--start {
+  bottom: 4px;
+  left: 6px;
+}
+
+.chart__label--end {
+  bottom: 4px;
+  right: 6px;
+}
+
+/* Loading: soft shimmer */
+.chart--loading {
+  cursor: progress;
+}
+
+.chart--loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, var(--accent-soft) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: chart-shimmer 1.2s linear infinite;
+}
+
+@keyframes chart-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.chart--empty {
+  display: grid;
+  place-items: center;
+  cursor: default;
+}
+
+.chart__message {
+  margin: 0;
+  padding: 0 16px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.chart__retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@keyframes point-in {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+  }
+}
+
+@keyframes point-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 4px));
+  }
 }
 
 /* ---------- Popular rates ---------- */
@@ -238,59 +456,6 @@
 
   .trends__ranges {
     justify-content: flex-start;
-  }
-}
-
-/* ---------- Chart animations ---------- */
-
-/* Line draws in when the card scrolls into view */
-.trends__chart-card:not(.is-visible) .chart {
-  animation: none;
-  clip-path: inset(0 100% 0 0);
-}
-
-.chart {
-  animation: chart-in 1.2s var(--ease-out) both;
-}
-
-.chart__point {
-  animation: point-in 0.4s var(--ease-spring) 0.9s both;
-}
-
-.chart__point::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  animation: point-pulse 2s ease-out 1.3s infinite;
-}
-
-.chart__tooltip {
-  animation: tooltip-in 0.4s var(--ease-out) 1.1s both;
-}
-
-@keyframes point-in {
-  from {
-    transform: translate(-50%, -50%) scale(0);
-  }
-}
-
-@keyframes point-pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-
-@keyframes tooltip-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, calc(-100% - 4px));
   }
 }
 
