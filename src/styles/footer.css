@@ -37,30 +37,6 @@
   color: #fff;
 }
 
-.footer__socials {
-  display: flex;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.footer__social {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 19px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.footer__social:hover {
-  background: rgba(255, 255, 255, 0.22);
-  transform: translateY(-2px);
-}
-
 .footer__bottom {
   display: flex;
   justify-content: space-between;
@@ -85,41 +61,6 @@
   }
 }
 
-.footer__social:hover .icon {
-  animation: icon-pop 0.6s var(--ease-spring);
-}
-
-/* Social links are not ready yet: tooltip "coming soon" */
-.footer__social--soon {
-  position: relative;
-  cursor: default;
-  opacity: 0.75;
-}
-
-.footer__soon {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--green-900);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 4px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-  pointer-events: none;
-}
-
-.footer__social--soon:hover .footer__soon,
-.footer__social--soon:focus-visible .footer__soon {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
 
 /* ---------- Data & credits ---------- */
 

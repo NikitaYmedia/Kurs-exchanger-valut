@@ -5,12 +5,6 @@ import '../styles/footer.css'
 
 const year = new Date().getFullYear()
 
-const socials = [
-  { icon: 'telegram', label: 'Telegram' },
-  { icon: 'twitter', label: 'Twitter' },
-  { icon: 'youtube', label: 'YouTube' },
-]
-
 function CreditList({ title, items }: { title: string; items: Credit[] }) {
   return (
     <div className="credits__group">
@@ -48,16 +42,6 @@ function Footer() {
               ))}
             </ul>
           </nav>
-          <ul className="footer__socials">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <span className="footer__social footer__social--soon" tabIndex={0}>
-                  <span className={`icon icon--${s.icon}`} aria-hidden="true" />
-                  <span className="footer__soon">{s.label} · coming soon</span>
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
         <section className="credits" id="credits" aria-label="Data and credits">
           <CreditList title="Exchange rate data" items={dataCredits} />
