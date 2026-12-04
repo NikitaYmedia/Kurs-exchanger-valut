@@ -1,0 +1,27 @@
+import Header from './components/Header'
+import Hero from './components/Hero'
+import Features from './components/Features'
+import HowItWorks from './components/HowItWorks'
+import Trends from './components/Trends'
+import About from './components/About'
+import Faq from './components/Faq'
+import Footer from './components/Footer'
+
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Features />
+        <HowItWorks />
+        <Trends />
+        <About />
+        <Faq />
+      </main>
+      <Footer />
+    </>
+  )
+}
+
+export default App

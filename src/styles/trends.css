@@ -1,0 +1,242 @@
+@import './chart-lines.css';
+
+.trends {
+  padding: 0 0 48px;
+  scroll-margin-top: 24px;
+}
+
+.trends__inner {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+}
+
+/* ---------- Chart card ---------- */
+
+.trends__chart-card {
+  display: grid;
+  grid-template-columns: 0.85fr 1.3fr;
+  gap: 24px;
+  padding: 28px;
+}
+
+.trends__info {
+  align-self: center;
+}
+
+.trends__title {
+  margin: 0 0 14px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.trends__text {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.trends__chart-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trends__ranges {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.trends__range {
+  min-width: 38px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.trends__range:hover {
+  color: var(--accent);
+}
+
+.trends__range--active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* The chart itself: grid + line, both drawn as backgrounds */
+
+.chart {
+  position: relative;
+  flex: 1;
+  min-height: 170px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background:
+    var(--chart-line) center / 100% 100% no-repeat,
+    repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px 16.66%),
+    repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px 25%);
+  animation: chart-in 0.5s ease;
+}
+
+@keyframes chart-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.chart__point {
+  position: absolute;
+  left: var(--point-x);
+  top: var(--point-y);
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transform: translate(-50%, -50%);
+}
+
+.chart__tooltip {
+  position: absolute;
+  left: var(--point-x);
+  top: var(--point-y);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 14px));
+}
+
+/* ---------- Popular rates ---------- */
+
+.rates-card {
+  padding: 26px 24px;
+}
+
+.rates-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rates-card__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.rates-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.rates-card__link .icon {
+  transition: transform 0.2s ease;
+}
+
+.rates-card__link:hover .icon {
+  transform: translateX(3px);
+}
+
+.rates-card__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.rates-card__table tr + tr {
+  border-top: 1px solid var(--border);
+}
+
+.rates-card__table th,
+.rates-card__table td {
+  padding: 11px 0;
+}
+
+.rates-card__pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.rates-card__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rates-card__change {
+  width: 1%;
+  padding-left: 22px !important;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.rates-card__change::before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  vertical-align: 2px;
+}
+
+.rates-card__change--up {
+  color: var(--green-500);
+}
+
+.rates-card__change--up::before {
+  border-bottom: 7px solid currentColor;
+}
+
+.rates-card__change--down {
+  color: var(--red-500);
+}
+
+.rates-card__change--down::before {
+  border-top: 7px solid currentColor;
+}
+
+[data-theme='dark'] .rates-card__change--up {
+  color: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .trends__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .trends__chart-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+
+  .trends__ranges {
+    justify-content: flex-start;
+  }
+}

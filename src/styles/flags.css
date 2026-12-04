@@ -1,0 +1,27 @@
+/* Round flag icons. Images are loaded by link from flagcdn.com. */
+
+.flag {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--surface-2);
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.flag--usd { background-image: url('https://flagcdn.com/us.svg'); }
+.flag--eur { background-image: url('https://flagcdn.com/eu.svg'); }
+.flag--gbp { background-image: url('https://flagcdn.com/gb.svg'); }
+.flag--jpy { background-image: url('https://flagcdn.com/jp.svg'); }
+.flag--chf { background-image: url('https://flagcdn.com/ch.svg'); }
+.flag--dkk { background-image: url('https://flagcdn.com/dk.svg'); }
+.flag--sek { background-image: url('https://flagcdn.com/se.svg'); }
+.flag--nok { background-image: url('https://flagcdn.com/no.svg'); }
+.flag--pln { background-image: url('https://flagcdn.com/pl.svg'); }
+.flag--uah { background-image: url('https://flagcdn.com/ua.svg'); }
+.flag--cad { background-image: url('https://flagcdn.com/ca.svg'); }
+.flag--aud { background-image: url('https://flagcdn.com/au.svg'); }
+.flag--cny { background-image: url('https://flagcdn.com/cn.svg'); }

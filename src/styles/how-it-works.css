@@ -1,0 +1,110 @@
+.how {
+  padding: 40px 0 72px;
+}
+
+.how__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.how__text {
+  max-width: 330px;
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Arrow between steps */
+.how__step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 58px;
+  right: -22px;
+  font-size: 22px;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.how__number {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.how__icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 30px;
+}
+
+[data-theme='dark'] .how__icon {
+  color: var(--accent);
+}
+
+.how__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.how__step-text {
+  max-width: 180px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .how__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .how__text {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .how__steps {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .how__step:not(:last-child)::after {
+    content: '↓';
+    top: auto;
+    right: auto;
+    bottom: -34px;
+  }
+}
