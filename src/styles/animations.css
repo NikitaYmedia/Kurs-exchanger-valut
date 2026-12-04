@@ -1,0 +1,139 @@
+/* ==========================================================
+   Animations: scroll reveal, staggered lists, shared effects
+   ========================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Scroll reveal ---------- */
+
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+[data-reveal='up'] {
+  transform: translateY(36px);
+}
+
+[data-reveal='left'] {
+  transform: translateX(-40px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(40px);
+}
+
+/* Elements that also animate other properties keep those transitions */
+.about__image[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out) var(--reveal-delay, 0s),
+    transform 0.8s var(--ease-out) var(--reveal-delay, 0s),
+    background-size 1.2s var(--ease-out);
+}
+
+.faq__item[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out) var(--reveal-delay, 0s),
+    transform 0.8s var(--ease-out) var(--reveal-delay, 0s),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger: items in a row appear one after another */
+.features__item:nth-child(2),
+.how__step:nth-child(2),
+.faq__item:nth-child(2) {
+  --reveal-delay: 0.12s;
+}
+
+.features__item:nth-child(3),
+.how__step:nth-child(3),
+.faq__item:nth-child(3) {
+  --reveal-delay: 0.24s;
+}
+
+.features__item:nth-child(4),
+.faq__item:nth-child(4) {
+  --reveal-delay: 0.36s;
+}
+
+.rates-card[data-reveal],
+.about__content[data-reveal] {
+  --reveal-delay: 0.12s;
+}
+
+.about__points[data-reveal] {
+  --reveal-delay: 0.24s;
+}
+
+/* ---------- Buttons: light sweep on hover ---------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+
+.btn:hover::after {
+  animation: btn-shine 0.8s var(--ease-out);
+}
+
+.btn--outline::after {
+  background: linear-gradient(110deg, transparent 30%, rgba(31, 143, 90, 0.18) 50%, transparent 70%);
+}
+
+@keyframes btn-shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* ---------- Theme toggle icon ---------- */
+
+.header__theme .icon {
+  animation: theme-icon-in 0.5s var(--ease-spring);
+}
+
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.4);
+  }
+}
+
+/* ---------- Icon pop (features, steps) ---------- */
+
+@keyframes icon-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.2) rotate(-8deg);
+  }
+  70% {
+    transform: scale(0.95) rotate(4deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

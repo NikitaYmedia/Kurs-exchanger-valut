@@ -10,7 +10,7 @@ function HowItWorks() {
   return (
     <section className="how" aria-labelledby="how-title">
       <div className="container how__inner">
-        <div className="how__intro">
+        <div className="how__intro" data-reveal="left">
           <p className="eyebrow">How it works</p>
           <h2 className="section-title" id="how-title">Simple. Fast. Reliable.</h2>
           <p className="how__text">
@@ -25,7 +25,7 @@ function HowItWorks() {
 
         <ol className="how__steps">
           {steps.map((step, i) => (
-            <li key={step.title} className="how__step">
+            <li key={step.title} className="how__step" data-reveal="up">
               <span className="how__number">{i + 1}</span>
               <span className="how__icon">
                 <span className={`icon icon--${step.icon}`} aria-hidden="true" />

@@ -6,9 +6,9 @@ function About() {
   return (
     <section className="about" id="about" aria-labelledby="about-title">
       <div className="container about__inner">
-        <div className="about__image" role="img" aria-label="City skyline with business towers by the water" />
+        <div className="about__image" data-reveal="left" role="img" aria-label="City skyline with business towers by the water" />
 
-        <div className="about__content">
+        <div className="about__content" data-reveal="up">
           <p className="eyebrow">About Kurs</p>
           <h2 className="about__title" id="about-title">Where Do Currency Rates Come From?</h2>
           <p className="about__text">
@@ -21,7 +21,7 @@ function About() {
           </a>
         </div>
 
-        <ul className="about__points">
+        <ul className="about__points" data-reveal="right">
           {points.map((p) => (
             <li key={p} className="about__point">
               <span className="about__check" aria-hidden="true">

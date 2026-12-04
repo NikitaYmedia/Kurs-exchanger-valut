@@ -4,7 +4,14 @@ import '../styles/hero.css'
 function Hero() {
   return (
     <section className="hero" id="home">
-      <div className="hero__globe" aria-hidden="true" />
+      <div className="hero__symbols" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="hero__globe" aria-hidden="true">
+        <span className="hero__orbit" />
+      </div>
       <div className="container hero__inner">
         <div className="hero__content">
           <h1 className="hero__title">

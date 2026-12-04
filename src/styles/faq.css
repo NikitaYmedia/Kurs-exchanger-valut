@@ -72,3 +72,20 @@
     gap: 16px;
   }
 }
+
+/* Answer slides down when a question opens */
+.faq__item[open] .faq__answer {
+  animation: faq-open 0.35s var(--ease-out);
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.faq__item:hover {
+  border-color: var(--accent);
+}
+

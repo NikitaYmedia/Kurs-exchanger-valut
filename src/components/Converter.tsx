@@ -85,7 +85,9 @@ function Converter() {
             <span className="converter__label">To</span>
             <CurrencySelect value={to} onChange={setTo} label="To currency" />
             <output className="converter__result" aria-live="polite">
-              {formatNumber(result)}
+              <span key={result.toFixed(6)} className="converter__value">
+                {formatNumber(result)}
+              </span>
             </output>
           </div>
         </div>

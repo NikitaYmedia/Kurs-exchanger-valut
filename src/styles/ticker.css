@@ -1,0 +1,75 @@
+/* Running line of exchange rates, like on an exchange board */
+
+.ticker {
+  position: relative;
+  overflow: hidden;
+  margin: -8px 0 40px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-move 40s linear infinite;
+}
+
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticker__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 32px;
+  font-size: 14px;
+  white-space: nowrap;
+  border-right: 1px solid var(--border);
+}
+
+.ticker__pair {
+  font-weight: 700;
+}
+
+.ticker__value {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.ticker__change {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ticker__change--up {
+  color: var(--green-500);
+}
+
+[data-theme='dark'] .ticker__change--up {
+  color: var(--accent);
+}
+
+.ticker__change--down {
+  color: var(--red-500);
+}
+
+@keyframes ticker-move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

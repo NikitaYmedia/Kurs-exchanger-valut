@@ -136,6 +136,49 @@
   transform: rotate(180deg);
 }
 
+.converter__swap:active {
+  scale: 0.9;
+}
+
+/* New result "flips in" like a number on an exchange board */
+.converter__result {
+  perspective: 400px;
+}
+
+.converter__value {
+  display: inline-block;
+  animation: value-flip 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes value-flip {
+  from {
+    opacity: 0;
+    transform: rotateX(-80deg) translateY(-6px);
+  }
+}
+
+.converter__body {
+  animation: tab-in 0.35s ease;
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.converter__rate {
+  animation: tab-in 0.4s ease both;
+}
+
+.converter__rate:nth-child(2) { animation-delay: 0.03s; }
+.converter__rate:nth-child(3) { animation-delay: 0.06s; }
+.converter__rate:nth-child(4) { animation-delay: 0.09s; }
+.converter__rate:nth-child(5) { animation-delay: 0.12s; }
+.converter__rate:nth-child(6) { animation-delay: 0.15s; }
+.converter__rate:nth-child(n + 7) { animation-delay: 0.18s; }
+
 /* Rates tab */
 
 .converter__body--rates {

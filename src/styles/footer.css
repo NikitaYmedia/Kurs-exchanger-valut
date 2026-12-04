@@ -84,3 +84,7 @@
     flex-direction: column;
   }
 }
+
+.footer__social:hover .icon {
+  animation: icon-pop 0.6s var(--ease-spring);
+}

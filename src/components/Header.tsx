@@ -65,7 +65,7 @@ function Header() {
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
           >
-            <span className={theme === 'light' ? 'icon icon--sun' : 'icon icon--moon'} aria-hidden="true" />
+            <span key={theme} className={theme === 'light' ? 'icon icon--sun' : 'icon icon--moon'} aria-hidden="true" />
           </button>
           <button
             type="button"

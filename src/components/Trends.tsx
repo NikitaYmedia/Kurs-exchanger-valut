@@ -9,7 +9,7 @@ function Trends() {
   return (
     <section className="trends" id="rates" aria-label="Exchange rates">
       <div className="container trends__inner">
-        <article className="card trends__chart-card">
+        <article className="card trends__chart-card" data-reveal="up">
           <div className="trends__info">
             <p className="eyebrow">Currency trends</p>
             <h2 className="trends__title">Track Exchange Rate Changes</h2>
@@ -36,6 +36,7 @@ function Trends() {
               ))}
             </div>
             <div
+              key={range}
               className={`chart chart--${range.toLowerCase()}`}
               role="img"
               aria-label={`USD to EUR chart for ${range}`}
@@ -48,7 +49,7 @@ function Trends() {
           </div>
         </article>
 
-        <article className="card rates-card">
+        <article className="card rates-card" data-reveal="up">
           <div className="rates-card__head">
             <h2 className="rates-card__title">Popular Rates</h2>
             <a href="#home" className="rates-card__link">

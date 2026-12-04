@@ -83,3 +83,27 @@
     border-left: 0;
   }
 }
+
+/* Slow zoom on the city photo */
+.about__image {
+  background-size: auto, cover, auto;
+}
+
+.about__image:hover {
+  background-size: auto, 112%, auto;
+}
+
+/* Check marks pop one by one */
+.about__check {
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.about__points.is-visible .about__check {
+  transform: scale(1);
+}
+
+.about__points.is-visible .about__point:nth-child(1) .about__check { transition-delay: 0.5s; }
+.about__points.is-visible .about__point:nth-child(2) .about__check { transition-delay: 0.65s; }
+.about__points.is-visible .about__point:nth-child(3) .about__check { transition-delay: 0.8s; }
+.about__points.is-visible .about__point:nth-child(4) .about__check { transition-delay: 0.95s; }

@@ -33,11 +33,11 @@
     inset -30px -30px 60px rgba(4, 40, 25, 0.65),
     0 0 80px rgba(120, 220, 170, 0.25);
   opacity: 0.92;
-  animation: globe-float 8s ease-in-out infinite;
 }
 
-.hero__globe::after {
-  content: '';
+/* Orbit ring with a small "coin" travelling along it */
+
+.hero__orbit {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -48,6 +48,134 @@
   transform: translate(-50%, -50%) rotate(-14deg);
 }
 
+.hero__orbit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d9ffe9;
+  box-shadow: 0 0 12px 4px rgba(170, 255, 205, 0.7);
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-rotate: 0deg;
+  animation: orbit-move 12s linear infinite;
+}
+
+@keyframes orbit-move {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Soft light passing over the globe */
+.hero__globe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: globe-shine 7s ease-in-out infinite;
+}
+
+@keyframes globe-shine {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
+/* Floating currency symbols in the background */
+
+.hero__symbols {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__symbols span::before,
+.hero__symbols span::after {
+  position: absolute;
+  bottom: -60px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  color: rgba(201, 240, 217, 0.12);
+  animation: symbol-float 18s linear infinite;
+}
+
+.hero__symbols span:nth-child(1)::before {
+  content: '$';
+  left: 6%;
+  font-size: 64px;
+  animation-delay: -2s;
+}
+
+.hero__symbols span:nth-child(1)::after {
+  content: '€';
+  left: 30%;
+  font-size: 44px;
+  animation-duration: 22s;
+  animation-delay: -9s;
+}
+
+.hero__symbols span:nth-child(2)::before {
+  content: '£';
+  left: 46%;
+  font-size: 54px;
+  animation-duration: 20s;
+  animation-delay: -14s;
+}
+
+.hero__symbols span:nth-child(2)::after {
+  content: '¥';
+  left: 62%;
+  font-size: 40px;
+  animation-duration: 24s;
+  animation-delay: -5s;
+}
+
+.hero__symbols span:nth-child(3)::before {
+  content: 'kr';
+  left: 78%;
+  font-size: 46px;
+  animation-duration: 21s;
+  animation-delay: -11s;
+}
+
+.hero__symbols span:nth-child(3)::after {
+  content: '₴';
+  left: 92%;
+  font-size: 50px;
+  animation-duration: 19s;
+  animation-delay: -16s;
+}
+
+@keyframes symbol-float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-720px) rotate(25deg);
+    opacity: 0;
+  }
+}
+
 @keyframes globe-float {
   0%,
   100% {
@@ -55,6 +183,57 @@
   }
   50% {
     transform: translateY(-10px);
+  }
+}
+
+/* Entrance on page load */
+
+.hero__title,
+.hero__text,
+.hero__content .btn {
+  animation: hero-rise 0.9s var(--ease-out, ease) both;
+}
+
+.hero__title-accent {
+  animation: hero-rise 0.9s var(--ease-out, ease) 0.15s both;
+}
+
+.hero__text {
+  animation-delay: 0.3s;
+}
+
+.hero__content .btn {
+  animation-delay: 0.45s;
+}
+
+.hero .converter {
+  animation: hero-card 1s var(--ease-out, ease) 0.35s both;
+}
+
+.hero__globe {
+  animation:
+    globe-appear 1.4s var(--ease-out, ease) both,
+    globe-float 8s ease-in-out 1.4s infinite;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes hero-card {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.96);
+  }
+}
+
+@keyframes globe-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-20deg);
   }
 }
 

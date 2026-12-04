@@ -6,13 +6,19 @@ import Trends from './components/Trends'
 import About from './components/About'
 import Faq from './components/Faq'
 import Footer from './components/Footer'
+import RatesTicker from './components/RatesTicker'
+import { useReveal } from './hooks/useReveal'
+import './styles/animations.css'
 
 function App() {
+  useReveal()
+
   return (
     <>
       <Header />
       <main>
         <Hero />
+        <RatesTicker />
         <Features />
         <HowItWorks />
         <Trends />

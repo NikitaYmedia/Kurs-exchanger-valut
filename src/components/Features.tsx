@@ -13,7 +13,7 @@ function Features() {
       <div className="container">
         <ul className="features__list">
           {features.map((f) => (
-            <li key={f.title} className="features__item">
+            <li key={f.title} className="features__item" data-reveal="up">
               <span className="features__icon">
                 <span className={`icon icon--${f.icon}`} aria-hidden="true" />
               </span>

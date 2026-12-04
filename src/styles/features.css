@@ -74,3 +74,8 @@
     border-top: 1px solid var(--border);
   }
 }
+
+/* Icon bounce on hover */
+.features__item:hover .features__icon .icon {
+  animation: icon-pop 0.6s var(--ease-spring);
+}
