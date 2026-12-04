@@ -1,10 +1,10 @@
 import '../styles/features.css'
 
 const features = [
-  { icon: 'bolt', title: 'Real-Time Rates', text: 'Get the latest exchange rates instantly.' },
-  { icon: 'shield', title: 'Trusted Sources', text: 'Data from top financial providers.' },
-  { icon: 'chart', title: 'Accurate Results', text: 'Advanced calculation algorithms.' },
-  { icon: 'globe', title: '100+ Currencies', text: 'Convert between all major currencies.' },
+  { icon: 'bolt', title: 'Fresh Rates', text: 'Rates from all sources are updated every 30 minutes.' },
+  { icon: 'shield', title: 'Trusted Sources', text: 'Central bank and well-known rate providers.' },
+  { icon: 'chart', title: 'Fair Average', text: 'Wrong values are filtered out before averaging.' },
+  { icon: 'globe', title: '100+ Currencies', text: '13 main currencies now, many more on the way.', soon: true },
 ]
 
 function Features() {
@@ -18,6 +18,7 @@ function Features() {
                 <span className={`icon icon--${f.icon}`} aria-hidden="true" />
               </span>
               <h3 className="features__title">{f.title}</h3>
+              {f.soon && <span className="badge-soon">Coming soon</span>}
               <p className="features__text">{f.text}</p>
             </li>
           ))}

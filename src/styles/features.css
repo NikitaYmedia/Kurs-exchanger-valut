@@ -79,3 +79,7 @@
 .features__item:hover .features__icon .icon {
   animation: icon-pop 0.6s var(--ease-spring);
 }
+
+.features__item .badge-soon {
+  margin: 0 0 8px;
+}

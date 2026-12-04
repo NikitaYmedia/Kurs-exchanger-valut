@@ -10,7 +10,11 @@ A currency converter landing page built with **React + TypeScript + Vite + Tailw
 - Popular rates table and a live rates ticker
 - Light and dark theme (saved in the browser)
 - Responsive layout with a mobile menu
+- About section with a live scheme: sources → Kurs rate
+- "Kurs in Your Pocket" — phone web app block (in development)
 - FAQ section
+
+Features that are not ready yet are marked with a "Coming soon" / "In development" badge (`.badge-soon`).
 
 ## How "our rate" is calculated
 

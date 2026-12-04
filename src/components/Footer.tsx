@@ -5,9 +5,9 @@ import '../styles/footer.css'
 const year = new Date().getFullYear()
 
 const socials = [
-  { icon: 'telegram', label: 'Telegram', href: 'https://t.me/' },
-  { icon: 'twitter', label: 'Twitter', href: 'https://x.com/' },
-  { icon: 'youtube', label: 'YouTube', href: 'https://youtube.com/' },
+  { icon: 'telegram', label: 'Telegram' },
+  { icon: 'twitter', label: 'Twitter' },
+  { icon: 'youtube', label: 'YouTube' },
 ]
 
 function Footer() {
@@ -32,9 +32,10 @@ function Footer() {
           <ul className="footer__socials">
             {socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} className="footer__social" target="_blank" rel="noreferrer" aria-label={s.label}>
+                <span className="footer__social footer__social--soon" tabIndex={0}>
                   <span className={`icon icon--${s.icon}`} aria-hidden="true" />
-                </a>
+                  <span className="footer__soon">{s.label} · coming soon</span>
+                </span>
               </li>
             ))}
           </ul>

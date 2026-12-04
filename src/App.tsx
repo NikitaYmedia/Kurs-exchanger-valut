@@ -5,6 +5,7 @@ import HowItWorks from './components/HowItWorks'
 import Trends from './components/Trends'
 import About from './components/About'
 import Faq from './components/Faq'
+import MobileApp from './components/MobileApp'
 import Footer from './components/Footer'
 import RatesProvider from './components/RatesProvider'
 import RatesTicker from './components/RatesTicker'
@@ -24,6 +25,7 @@ function App() {
         <HowItWorks />
         <Trends />
         <About />
+        <MobileApp />
         <Faq />
       </main>
       <Footer />

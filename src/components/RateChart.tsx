@@ -166,7 +166,12 @@ function RateChart({ base, quote }: Props) {
           </p>
         )}
 
-        {!available && <p className="chart__message">No daily history for {base} / {quote} yet.</p>}
+        {!available && (
+          <p className="chart__message">
+            History for {base} / {quote} is not available yet.
+            <span className="badge-soon">Coming soon</span>
+          </p>
+        )}
       </div>
 
       <p className="trends__source">Daily rates · European Central Bank via Frankfurter</p>

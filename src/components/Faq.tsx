@@ -3,7 +3,7 @@ import '../styles/faq.css'
 const questions = [
   {
     q: 'How often are the rates updated?',
-    a: 'Rates are refreshed several times a day, so you always see a recent value.',
+    a: 'The site checks all sources every 30 minutes. The sources themselves update their rates once or several times a day.',
   },
   {
     q: 'Where does the data come from?',
@@ -12,6 +12,10 @@ const questions = [
   {
     q: 'Is the converter free?',
     a: 'Yes. You can convert between all supported currencies for free, without registration.',
+  },
+  {
+    q: 'Is there a mobile app?',
+    a: 'A web app for phones is in development. Soon you will be able to add Kurs to your home screen right from the browser.',
   },
   {
     q: 'Can I use these rates for real transactions?',

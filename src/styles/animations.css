@@ -30,13 +30,6 @@
 }
 
 /* Elements that also animate other properties keep those transitions */
-.about__image[data-reveal] {
-  transition:
-    opacity 0.7s var(--ease-out) var(--reveal-delay, 0s),
-    transform 0.8s var(--ease-out) var(--reveal-delay, 0s),
-    background-size 1.2s var(--ease-out);
-}
-
 .faq__item[data-reveal] {
   transition:
     opacity 0.7s var(--ease-out) var(--reveal-delay, 0s),
@@ -68,13 +61,14 @@
   --reveal-delay: 0.36s;
 }
 
-.rates-card[data-reveal],
-.about__content[data-reveal] {
-  --reveal-delay: 0.12s;
+.faq__item:nth-child(5) {
+  --reveal-delay: 0.48s;
 }
 
-.about__points[data-reveal] {
-  --reveal-delay: 0.24s;
+.rates-card[data-reveal],
+.about__scheme[data-reveal],
+.app__content[data-reveal] {
+  --reveal-delay: 0.12s;
 }
 
 /* ---------- Buttons: light sweep on hover ---------- */
