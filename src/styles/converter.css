@@ -558,3 +558,20 @@ a.sources__name:hover {
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* Required attribution, kept small and quiet */
+.converter__credit {
+  margin: 6px 0 0;
+  font-size: 11px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.converter__credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.converter__credit a:hover {
+  color: var(--accent);
+}

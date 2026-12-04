@@ -1,5 +1,6 @@
 import Logo from './Logo'
 import { navLinks } from '../data/nav'
+import { dataCredits, mediaCredits, type Credit } from '../data/credits'
 import '../styles/footer.css'
 
 const year = new Date().getFullYear()
@@ -9,6 +10,24 @@ const socials = [
   { icon: 'twitter', label: 'Twitter' },
   { icon: 'youtube', label: 'YouTube' },
 ]
+
+function CreditList({ title, items }: { title: string; items: Credit[] }) {
+  return (
+    <div className="credits__group">
+      <h3 className="credits__title">{title}</h3>
+      <ul className="credits__list">
+        {items.map((c) => (
+          <li key={c.label}>
+            <a href={c.href} target="_blank" rel="noreferrer" className="credits__link">
+              {c.label}
+            </a>
+            <span className="credits__note">{c.note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 function Footer() {
   return (
@@ -40,6 +59,19 @@ function Footer() {
             ))}
           </ul>
         </div>
+        <section className="credits" id="credits" aria-label="Data and credits">
+          <CreditList title="Exchange rate data" items={dataCredits} />
+          <CreditList title="Images & fonts" items={mediaCredits} />
+          <div className="credits__group">
+            <h3 className="credits__title">Good to know</h3>
+            <p className="credits__text">
+              Rates are for information only and may differ from the rate your bank gives you. Kurs is a free
+              project and is not affiliated with XE, Wise, Google, Coinbase or the other services mentioned.
+              Their names belong to their owners.
+            </p>
+          </div>
+        </section>
+
         <div className="footer__bottom">
           <p>© {year} Kurs. All rights reserved.</p>
           <p>Fast. Accurate. Always up to date.</p>

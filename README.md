@@ -77,3 +77,19 @@ src/
 All visual styling lives in CSS files. Components contain no inline styles and no Tailwind utility classes.
 The only exception is the chart: `RateChart.tsx` passes the data coordinates to CSS custom properties
 (`--area`, `--line`, `--point-x`, `--point-y`), and `trends.css` draws everything from them.
+
+## Credits & licences
+
+Everything the site uses is free. The full list is shown on the site in the footer ("Data & credits", `src/data/credits.ts`).
+
+| What | Licence / terms | Attribution |
+| --- | --- | --- |
+| ExchangeRate-API (open access) | Free, commercial use allowed, no redistribution of the data | **Required**: link "Rates By Exchange Rate API" on pages with rates (in the converter and footer) |
+| Frankfurter | Free, open source (MIT) | Not required, appreciated |
+| Currency API by fawazahmed0 | CC0 (public domain) | Not required |
+| Coinbase exchange rates API | Public endpoint, Coinbase API terms apply | Credited in the footer |
+| Flags (flagcdn.com / Flagpedia) | Public domain | Not required, backlink appreciated |
+| Globe photo (NASA, Apollo 17) | Public domain | Credited in the footer |
+| Inter, Plus Jakarta Sans (Fontsource) | SIL Open Font License | Not required on the site |
+
+Fonts are bundled with the site (Fontsource), so visitors' browsers do not send requests to Google Fonts.

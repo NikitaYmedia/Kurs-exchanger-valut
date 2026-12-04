@@ -156,6 +156,12 @@ function Converter() {
           </button>
         )}
       </p>
+      <p className="converter__credit">
+        <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">
+          Rates By Exchange Rate API
+        </a>{' '}
+        and other sources · <a href="#credits">Credits</a>
+      </p>
     </div>
   )
 }
