@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { chartRanges, chartTooltips, formatNumber, popularRates, type ChartRange } from '../data/rates'
+import { pairChange, useRates } from '../context/ratesContext'
+import { chartRanges, chartTooltips, formatNumber, getRate, popularPairs, type ChartRange } from '../data/rates'
 import '../styles/trends.css'
 
 function Trends() {
+  const ratesState = useRates()
   const [range, setRange] = useState<ChartRange>('1M')
   const tooltip = chartTooltips[range]
 
@@ -60,19 +62,24 @@ function Trends() {
           <table className="rates-card__table">
             <caption className="sr-only">Popular currency pairs</caption>
             <tbody>
-              {popularRates.map((r) => {
-                const up = r.change >= 0
+              {popularPairs.map((r) => {
+                const change = pairChange(ratesState, r)
+                const up = (change ?? 0) >= 0
                 return (
                   <tr key={`${r.base}-${r.quote}`}>
                     <th scope="row" className="rates-card__pair">
                       <span className={`flag flag--${r.base.toLowerCase()}`} aria-hidden="true" />
                       {r.base} / {r.quote}
                     </th>
-                    <td className="rates-card__value">{formatNumber(r.value)}</td>
-                    <td className={up ? 'rates-card__change rates-card__change--up' : 'rates-card__change rates-card__change--down'}>
-                      {up ? '+' : '−'}
-                      {Math.abs(r.change).toFixed(2)}%
-                    </td>
+                    <td className="rates-card__value">{formatNumber(getRate(ratesState.rates, r.base, r.quote))}</td>
+                    {change === null ? (
+                      <td className="rates-card__change">—</td>
+                    ) : (
+                      <td className={up ? 'rates-card__change rates-card__change--up' : 'rates-card__change rates-card__change--down'}>
+                        {up ? '+' : '−'}
+                        {Math.abs(change).toFixed(2)}%
+                      </td>
+                    )}
                   </tr>
                 )
               })}

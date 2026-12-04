@@ -1,28 +1,36 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import CurrencySelect from './CurrencySelect'
-import { convert, currencies, formatNumber, getRate, type CurrencyCode } from '../data/rates'
+import SourcesPanel from './SourcesPanel'
+import { useRates } from '../context/ratesContext'
+import { currencies, formatNumber, getRate, type CurrencyCode } from '../data/rates'
 import '../styles/converter.css'
 
 type Tab = 'convert' | 'rates'
 
-const updatedAt = new Date().toLocaleString('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-})
+function formatTime(ts: number) {
+  return new Date(ts).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
+}
 
 function Converter() {
+  const { rates, status, updatedAt, sources, refresh } = useRates()
   const [tab, setTab] = useState<Tab>('convert')
   const [from, setFrom] = useState<CurrencyCode>('USD')
   const [to, setTo] = useState<CurrencyCode>('EUR')
   const [amount, setAmount] = useState('100')
   const [swapped, setSwapped] = useState(false)
+  const [showSources, setShowSources] = useState(false)
 
   const numericAmount = Number(amount.replace(',', '.')) || 0
-  const result = useMemo(() => convert(numericAmount, from, to), [numericAmount, from, to])
+  const rate = getRate(rates, from, to)
+  const result = numericAmount * rate
+  const workingSources = sources.filter((s) => s.ok).length
 
   const handleSwap = () => {
     setFrom(to)
@@ -32,6 +40,13 @@ function Converter() {
 
   const handleAmount = (value: string) => {
     if (/^\d*[.,]?\d*$/.test(value)) setAmount(value)
+  }
+
+  let statusText = 'Loading rates from sources…'
+  if (status === 'live' && updatedAt) {
+    statusText = `Average of ${workingSources} sources · Updated: ${formatTime(updatedAt)}`
+  } else if (status === 'demo') {
+    statusText = 'Sources are unavailable · showing demo rates'
   }
 
   return (
@@ -58,39 +73,60 @@ function Converter() {
       </div>
 
       {tab === 'convert' ? (
-        <div className="converter__body">
-          <div className="converter__side">
-            <span className="converter__label">From</span>
-            <CurrencySelect value={from} onChange={setFrom} label="From currency" />
-            <input
-              className="converter__input"
-              type="text"
-              inputMode="decimal"
-              value={amount}
-              onChange={(e) => handleAmount(e.target.value)}
-              aria-label="Amount"
-            />
+        <>
+          <div className="converter__body">
+            <div className="converter__side">
+              <span className="converter__label">From</span>
+              <CurrencySelect value={from} onChange={setFrom} label="From currency" />
+              <input
+                className="converter__input"
+                type="text"
+                inputMode="decimal"
+                value={amount}
+                onChange={(e) => handleAmount(e.target.value)}
+                aria-label="Amount"
+              />
+            </div>
+
+            <button
+              type="button"
+              className={swapped ? 'converter__swap converter__swap--turned' : 'converter__swap'}
+              onClick={handleSwap}
+              aria-label="Swap currencies"
+            >
+              <span className="icon icon--swap" aria-hidden="true" />
+            </button>
+
+            <div className="converter__side">
+              <span className="converter__label">To</span>
+              <CurrencySelect value={to} onChange={setTo} label="To currency" />
+              <output className="converter__result" aria-live="polite">
+                <span key={result.toFixed(6)} className="converter__value">
+                  {formatNumber(result)}
+                </span>
+              </output>
+            </div>
           </div>
 
-          <button
-            type="button"
-            className={swapped ? 'converter__swap converter__swap--turned' : 'converter__swap'}
-            onClick={handleSwap}
-            aria-label="Swap currencies"
-          >
-            <span className="icon icon--swap" aria-hidden="true" />
-          </button>
-
-          <div className="converter__side">
-            <span className="converter__label">To</span>
-            <CurrencySelect value={to} onChange={setTo} label="To currency" />
-            <output className="converter__result" aria-live="polite">
-              <span key={result.toFixed(6)} className="converter__value">
-                {formatNumber(result)}
-              </span>
-            </output>
+          <div className="converter__our-rate">
+            <p className="converter__rate-line">
+              Our rate: <strong>1 {from} = {formatNumber(rate, 6)} {to}</strong>
+            </p>
+            {status === 'live' && (
+              <button
+                type="button"
+                className={showSources ? 'converter__toggle converter__toggle--open' : 'converter__toggle'}
+                onClick={() => setShowSources(!showSources)}
+                aria-expanded={showSources}
+              >
+                {showSources ? 'Hide sources' : 'How we got it'}
+                <span className="icon icon--chevron" aria-hidden="true" />
+              </button>
+            )}
           </div>
-        </div>
+
+          {status === 'live' && showSources && <SourcesPanel from={from} to={to} />}
+        </>
       ) : (
         <div className="converter__body converter__body--rates">
           <div className="converter__rates-head">
@@ -104,16 +140,21 @@ function Converter() {
                 <li key={c.code} className="converter__rate">
                   <span className={`flag flag--${c.code.toLowerCase()}`} aria-hidden="true" />
                   <span className="converter__rate-code">{c.code}</span>
-                  <span className="converter__rate-value">{formatNumber(getRate(from, c.code))}</span>
+                  <span className="converter__rate-value">{formatNumber(getRate(rates, from, c.code))}</span>
                 </li>
               ))}
           </ul>
         </div>
       )}
 
-      <p className="converter__updated">
+      <p className={`converter__updated converter__updated--${status}`}>
         <span className="converter__dot" aria-hidden="true" />
-        Updated: {updatedAt}
+        {statusText}
+        {status === 'demo' && (
+          <button type="button" className="converter__retry" onClick={refresh}>
+            Retry
+          </button>
+        )}
       </p>
     </div>
   )

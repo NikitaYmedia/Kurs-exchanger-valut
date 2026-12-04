@@ -10,7 +10,28 @@ A currency converter landing page built with **React + TypeScript + Vite + Tailw
 - Responsive layout with a mobile menu
 - FAQ section
 
-> Rates are demo data for now (`src/data/rates.ts`). A real API will be connected later.
+## How "our rate" is calculated
+
+The site loads rates from several free sources at the same time (no API keys needed):
+
+| Source | What it is |
+| --- | --- |
+| [Frankfurter](https://frankfurter.dev) | European Central Bank reference rates |
+| [ExchangeRate-API](https://www.exchangerate-api.com) | Open access endpoint |
+| [Currency API](https://github.com/fawazahmed0/exchange-api) | fawazahmed0, two mirrors |
+| [Coinbase](https://www.coinbase.com) | Public exchange rates endpoint |
+
+For every currency it takes the median of all sources, drops values that differ from it by
+more than 3% and calculates the average of the rest — this is **our rate**.
+The converter can show every source next to our average ("How we got it").
+
+- Rates are cached in the browser for 30 minutes and refreshed every 30 minutes.
+- If one source is down, the average is calculated from the others.
+- If every source is down, the site shows fallback rates from `src/data/rates.ts`.
+- Day change (%) is ECB today vs ECB yesterday, so both days are compared the same way.
+
+Code: `src/api/sources.ts` (sources), `src/api/aggregate.ts` (averaging),
+`src/components/RatesProvider.tsx` (loading, cache, refresh).
 
 ## Getting started
 
@@ -34,7 +55,10 @@ npm run lint     # oxlint
 ```
 src/
   components/   # React components: markup, text and state only
-  data/         # currencies, demo rates, navigation
+  api/          # rate sources and averaging
+  context/      # rates context (shared state)
+  data/         # currencies, fallback rates, navigation
+  hooks/        # useReveal (scroll animations)
   styles/       # all styles: one CSS file per section
     index.css        # Tailwind import, theme variables, shared styles
     icons.css        # icons drawn as CSS masks

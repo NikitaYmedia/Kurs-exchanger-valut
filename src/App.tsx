@@ -6,6 +6,7 @@ import Trends from './components/Trends'
 import About from './components/About'
 import Faq from './components/Faq'
 import Footer from './components/Footer'
+import RatesProvider from './components/RatesProvider'
 import RatesTicker from './components/RatesTicker'
 import { useReveal } from './hooks/useReveal'
 import './styles/animations.css'
@@ -14,7 +15,7 @@ function App() {
   useReveal()
 
   return (
-    <>
+    <RatesProvider>
       <Header />
       <main>
         <Hero />
@@ -26,7 +27,7 @@ function App() {
         <Faq />
       </main>
       <Footer />
-    </>
+    </RatesProvider>
   )
 }
 
