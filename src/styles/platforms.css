@@ -194,48 +194,35 @@
   --kurs-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 6A9 9 0 1 0 19.5 18'/%3E%3Cpath d='M17 8.5l-5 3.5 5 3.5'/%3E%3C/svg%3E");
 }
 
-.platform__logo--frankfurter {
-  --logo-text: 'ECB';
-  background: #1e4fa3;
-  font-size: 11px;
-}
-
-.platform__logo--er-api {
-  --logo-text: 'ER';
-  background: #2f7fd0;
-}
-
-.platform__logo--currency-api {
-  --logo-text: 'CA';
-  background: #6a4fc9;
-}
-
-.platform__logo--coinbase {
-  --logo-text: 'C';
-  background: #0052ff;
-  border-radius: 50%;
-  font-size: 18px;
-}
-
-.platform__logo--xe {
-  --logo-text: 'XE';
-  background: #0a146e;
-}
-
-.platform__logo--wise {
-  --logo-text: 'W';
-  background: #9fe870;
-  color: #163300;
-  font-size: 17px;
-}
-
+/* Neutral initials in the Kurs style — no brand colors or brand logos */
+.platform__logo--frankfurter,
+.platform__logo--er-api,
+.platform__logo--currency-api,
+.platform__logo--coinbase,
+.platform__logo--xe,
+.platform__logo--wise,
 .platform__logo--google {
-  --logo-text: 'G';
-  background: conic-gradient(from -45deg, #ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0);
-  border-radius: 50%;
-  font-size: 18px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
+
+[data-theme='dark'] .platform__logo--frankfurter,
+[data-theme='dark'] .platform__logo--er-api,
+[data-theme='dark'] .platform__logo--currency-api,
+[data-theme='dark'] .platform__logo--coinbase,
+[data-theme='dark'] .platform__logo--xe,
+[data-theme='dark'] .platform__logo--wise,
+[data-theme='dark'] .platform__logo--google {
+  color: var(--accent);
+}
+
+.platform__logo--frankfurter { --logo-text: 'FR'; }
+.platform__logo--er-api { --logo-text: 'ER'; }
+.platform__logo--currency-api { --logo-text: 'CA'; }
+.platform__logo--coinbase { --logo-text: 'CB'; }
+.platform__logo--xe { --logo-text: 'XE'; }
+.platform__logo--wise { --logo-text: 'WI'; }
+.platform__logo--google { --logo-text: 'GF'; }
 
 /* Cards appear one after another */
 .compare.is-visible .platforms > li {

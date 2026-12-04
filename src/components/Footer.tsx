@@ -69,12 +69,16 @@ function Footer() {
               project and is not affiliated with XE, Wise, Google, Coinbase or the other services mentioned.
               Their names belong to their owners.
             </p>
+            <p className="credits__text">
+              Kurs does not collect personal data and uses no tracking cookies. Only your theme choice and the
+              last loaded rates are saved in your browser.
+            </p>
           </div>
         </section>
 
         <div className="footer__bottom">
           <p>© {year} Kurs. All rights reserved.</p>
-          <p>Fast. Accurate. Always up to date.</p>
+          <p>One fair rate from several sources.</p>
         </div>
       </div>
     </footer>

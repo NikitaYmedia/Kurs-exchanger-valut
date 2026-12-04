@@ -1,9 +1,9 @@
 import '../styles/how-it-works.css'
 
 const steps = [
-  { icon: 'database', title: 'Collect Data', text: 'We gather rates from several trusted exchanges.' },
+  { icon: 'database', title: 'Collect Data', text: 'We load rates from several independent sources.' },
   { icon: 'calculator', title: 'Calculate Average', text: 'Our algorithm finds the most reliable rate.' },
-  { icon: 'check', title: 'Get Result', text: 'View the accurate and up-to-date rate.' },
+  { icon: 'check', title: 'Get Result', text: 'See the fair average — the Kurs rate.' },
 ]
 
 function HowItWorks() {

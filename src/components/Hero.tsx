@@ -18,7 +18,7 @@ function Hero() {
             Currency <span className="hero__title-accent">Converter</span>
           </h1>
           <p className="hero__text">
-            Get accurate exchange rates from multiple sources. Fast. Reliable. Always up to date.
+            One fair exchange rate, calculated from several sources and updated every 30 minutes.
           </p>
           <a href="#rates" className="btn btn--light">
             View Rates
