@@ -1,0 +1,233 @@
+.favs__main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: calc(100% - 32px);
+  margin: 0 16px 12px;
+  padding: 18px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--green-900), var(--green-700));
+  color: #fff;
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+
+.favs__main:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.favs__main-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.favs__main-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.favs__main-pair {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.favs__main-change {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9fe0bd;
+}
+
+.favs__main-rate {
+  font-family: var(--font-head);
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.favs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.favs__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: row-in 0.4s var(--ease-out) both;
+}
+
+.favs__item:nth-child(2) { animation-delay: 0.04s; }
+.favs__item:nth-child(3) { animation-delay: 0.08s; }
+.favs__item:nth-child(4) { animation-delay: 0.12s; }
+.favs__item:nth-child(n + 5) { animation-delay: 0.16s; }
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.favs__row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+
+.favs__row:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.favs__row .flag {
+  width: 34px;
+  height: 34px;
+}
+
+.favs__names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.favs__names strong {
+  font-size: 15px;
+}
+
+.favs__names span {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.favs__numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 70px;
+}
+
+.favs__numbers strong {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.favs__actions {
+  display: flex;
+  gap: 6px;
+  animation: row-in 0.25s var(--ease-out);
+}
+
+.favs__edit-note {
+  flex: 1;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.favs__add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 32px);
+  height: 52px;
+  margin: 12px 16px 0;
+  border: 1.5px dashed var(--accent);
+  border-radius: 16px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  opacity: 0.85;
+}
+
+.favs__note {
+  margin: 12px 20px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Sparkline: drawn from coordinates in --line ---------- */
+
+.spark {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 56px;
+  height: 24px;
+}
+
+.spark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--up);
+  clip-path: var(--line);
+  animation: spark-draw 0.8s var(--ease-out) both;
+}
+
+.spark--down::before {
+  background: var(--down);
+}
+
+.spark--loading::before {
+  clip-path: none;
+  height: 2px;
+  top: 50%;
+  background: var(--border);
+  animation: none;
+}
+
+.spark--card {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+}
+
+.spark--card::before {
+  background: #9fe0bd;
+}
+
+.spark--none {
+  width: 56px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.spark--card.spark--none {
+  width: auto;
+  height: auto;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@keyframes spark-draw {
+  from {
+    -webkit-mask: linear-gradient(to right, #000 50%, transparent 50%) 100% 0 / 200% 100%;
+    mask: linear-gradient(to right, #000 50%, transparent 50%) 100% 0 / 200% 100%;
+  }
+  to {
+    -webkit-mask: linear-gradient(to right, #000 50%, transparent 50%) 0 0 / 200% 100%;
+    mask: linear-gradient(to right, #000 50%, transparent 50%) 0 0 / 200% 100%;
+  }
+}
+
+.spark--none::before {
+  display: none;
+}

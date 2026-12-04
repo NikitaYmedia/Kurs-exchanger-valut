@@ -1,0 +1,218 @@
+.chart-screen__price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 20px 0;
+}
+
+.chart-screen__last {
+  font-family: var(--font-head);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.chart-screen__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 18px 20px 0;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.segmented__item {
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.segmented__item--active {
+  background: var(--surface);
+  box-shadow: 0 2px 6px rgba(9, 48, 32, 0.1);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+/* Chart: coordinates come in --area, --line, --point-x, --point-y */
+
+.app-chart {
+  position: relative;
+  height: 260px;
+  margin: 16px 16px 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px 25%),
+    var(--surface);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.app-chart__area,
+.app-chart__line {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: linear-gradient(to right, #000 50%, transparent 50%) 0 0 / 200% 100%;
+  mask: linear-gradient(to right, #000 50%, transparent 50%) 0 0 / 200% 100%;
+  animation: chart-draw 1.1s var(--ease-out) both;
+}
+
+.app-chart__area {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--up) 32%, transparent), transparent);
+  clip-path: var(--area);
+}
+
+.app-chart__line {
+  background: var(--up);
+  clip-path: var(--line);
+}
+
+@keyframes chart-draw {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+
+.app-chart__guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--point-x);
+  border-left: 1px dashed var(--accent);
+  opacity: 0.5;
+}
+
+.app-chart__point {
+  position: absolute;
+  left: var(--point-x);
+  top: var(--point-y);
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--up);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transform: translate(-50%, -50%);
+  animation: point-in 0.4s var(--ease-spring) 0.8s both;
+}
+
+@keyframes point-in {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+  }
+}
+
+.app-chart__tooltip {
+  position: absolute;
+  left: clamp(64px, var(--point-x), calc(100% - 64px));
+  top: max(36px, var(--point-y));
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 14px));
+  animation: fade-in 0.3s ease 0.9s both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.app-chart__date {
+  position: absolute;
+  bottom: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.app-chart__date--start {
+  left: 10px;
+}
+
+.app-chart__date--end {
+  right: 10px;
+}
+
+.app-chart.chart--loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, var(--accent-soft) 50%, transparent 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.app-chart.chart--empty {
+  display: grid;
+  place-items: center;
+}
+
+.app-chart__message {
+  margin: 0;
+  padding: 0 20px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.chart-screen__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 16px 0;
+}
+
+.chart-screen__stats div {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.chart-screen__stats dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chart-screen__stats dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-screen__note {
+  margin: 12px 20px 0;
+  font-size: 12px;
+  color: var(--muted);
+}

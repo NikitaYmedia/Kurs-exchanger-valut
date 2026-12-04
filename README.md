@@ -47,7 +47,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173
+Open http://localhost:5173 (website) and http://localhost:5173/app/?preview (phone app)
 
 Other commands:
 
@@ -57,21 +57,28 @@ npm run preview  # preview the production build
 npm run lint     # oxlint
 ```
 
+## Kurs phone app (`/app/`)
+
+The project has two pages: the website (`/`) and an installable phone app (`/app/`).
+
+- Opened in a normal browser tab, `/app/` shows **only install instructions**
+  (iPhone: Share → Add to Home Screen; Android/Chrome: an "Install" button; computer: "open on your phone").
+  The app code is not loaded there.
+- Opened from the home screen icon, it starts as an app: **Convert**, **Favourites**, **Chart**
+  (Alerts — coming soon).
+- Works offline with the last loaded rates (service worker + saved rates).
+- For development: `/app/?preview` opens the app in a normal tab.
+
 ## Project structure
 
 ```
+index.html            # website page
+app/index.html        # phone app page
+public/app/           # app manifest, service worker, icons
 src/
-  components/   # React components: markup, text and state only
-  api/          # rate sources and averaging
-  context/      # rates context (shared state)
-  data/         # currencies, fallback rates, navigation
-  hooks/        # useReveal (scroll animations)
-  styles/       # all styles: one CSS file per section
-    index.css        # Tailwind import, theme variables, shared styles
-    icons.css        # icons drawn as CSS masks
-    flags.css        # round flag icons
-    trends.css       # chart: drawn in CSS from coordinates passed as custom properties
-    platforms.css    # platform cards
+  shared/             # used by both: rate sources, averaging, history, rates context, flags, chart helper
+  site/               # website: components, styles, data (nav, platforms, credits)
+  app/                # phone app: install screen, screens, components, styles
 ```
 
 All visual styling lives in CSS files. Components contain no inline styles and no Tailwind utility classes.
