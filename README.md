@@ -69,6 +69,16 @@ The project has two pages: the website (`/`) and an installable phone app (`/app
 - Works offline with the last loaded rates (service worker + saved rates).
 - For development: `/app/?preview` opens the app in a normal tab.
 
+## Visit statistics
+
+Vercel Web Analytics (`@vercel/analytics`), enabled in the Vercel project → Analytics.
+No cookies, no personal data. In the dashboard:
+
+- `/` — the website
+- `/app/install` — install instructions seen in a normal browser tab
+- `/app/open` — the installed app opened from the home screen
+- `/app/?preview` is not counted
+
 ## Project structure
 
 ```
@@ -97,6 +107,7 @@ Everything the site uses is free. The full list is shown on the site in the foot
 | Coinbase exchange rates API | Public endpoint, Coinbase API terms apply | Credited in the footer |
 | Flags (flagcdn.com / Flagpedia) | Public domain | Not required, backlink appreciated |
 | Globe photo (NASA, Apollo 17) | Public domain | Credited in the footer |
+| Vercel Web Analytics | Free on Hobby, no cookies | Mentioned in the footer |
 | Inter, Plus Jakarta Sans (Fontsource) | SIL Open Font License | Not required on the site |
 
 Fonts are bundled with the site (Fontsource), so visitors' browsers do not send requests to Google Fonts.

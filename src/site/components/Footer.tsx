@@ -54,8 +54,8 @@ function Footer() {
               Their names belong to their owners.
             </p>
             <p className="credits__text">
-              Kurs does not collect personal data and uses no tracking cookies. Only your theme choice and the
-              last loaded rates are saved in your browser.
+              Kurs does not collect personal data and uses no cookies. Visits are counted anonymously with
+              Vercel Web Analytics. Only your theme choice and the last loaded rates are saved in your browser.
             </p>
           </div>
         </section>

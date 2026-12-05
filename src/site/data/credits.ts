@@ -42,6 +42,11 @@ export const mediaCredits: Credit[] = [
     note: 'Globe photo, public domain',
   },
   {
+    label: 'Vercel Web Analytics',
+    href: 'https://vercel.com/docs/analytics/privacy-policy',
+    note: 'Anonymous visit counts, no cookies',
+  },
+  {
     label: 'Inter & Plus Jakarta Sans',
     href: 'https://fontsource.org',
     note: 'Fonts, SIL Open Font License',

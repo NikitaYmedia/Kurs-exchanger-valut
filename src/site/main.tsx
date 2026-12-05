@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 // Fonts are bundled with the site (no requests to Google Fonts)
@@ -10,6 +11,9 @@ import '@fontsource/plus-jakarta-sans/700.css'
 import '@fontsource/plus-jakarta-sans/800.css'
 import './styles/index.css'
 import App from './App'
+
+// Anonymous visit statistics (Vercel Web Analytics: no cookies, no personal data)
+inject({ mode: import.meta.env.DEV ? 'development' : 'production' })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
